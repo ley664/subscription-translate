@@ -1,0 +1,70 @@
+<linkset>
+  <html:link rel="localization" href="__addonRef__-preferences.ftl" />
+</linkset>
+<vbox
+  id="zotero-prefpane-__addonRef__"
+  onload="Zotero.__addonInstance__.hooks.onPrefsLoad(event)"
+>
+  <groupbox>
+    <label><html:h2 data-l10n-id="pref-main"></html:h2></label>
+    <hbox align="center">
+      <html:label for="__addonRef__-feedTitleColumn" data-l10n-id="pref-titleColumn" />
+      <html:select id="__addonRef__-feedTitleColumn" />
+    </hbox>
+    <hbox align="center">
+      <checkbox id="__addonRef__-fetchKeywordTags" data-l10n-id="pref-fetchKeywordTags"
+        native="true" preference="__prefsPrefix__.fetchKeywordTags" />
+      <html:label for="__addonRef__-feedKeywordColumn" data-l10n-id="pref-keywordColumn" />
+      <html:select id="__addonRef__-feedKeywordColumn" />
+    </hbox>
+  </groupbox>
+  <groupbox>
+    <label><html:h2 data-l10n-id="pref-service"></html:h2></label>
+    <hbox align="center">
+      <label data-l10n-id="pref-service-sentenceServices"></label>
+      <!-- Replace -->
+      <box id="__addonRef__-sentenceServices-placeholder"></box>
+      <label data-l10n-id="pref-service-sentenceServicesSecret"></label>
+      <html:input
+        type="text"
+        id="__addonRef__-sentenceServicesSecret"
+      ></html:input>
+      <button id="__addonRef__-sentenceServicesStatus"></button>
+    </hbox>
+    <label
+      data-l10n-id="pref-service-hint"
+      style="padding-left: 18px; margin-top: 8px; margin-bottom: 8px"
+    ></label>
+    <hbox align="center">
+      <label data-l10n-id="pref-service-langfrom"></label>
+      <!-- Replace -->
+      <box id="__addonRef__-langfrom-placeholder"></box>
+      <label data-l10n-id="pref-service-langto"></label>
+      <!-- Replace -->
+      <box id="__addonRef__-langto-placeholder"></box>
+    </hbox>
+    <checkbox
+      id="__addonRef__-attachPaperContext"
+      data-l10n-id="pref-service-attachPaperContext"
+      native="true"
+      preference="__prefsPrefix__.attachPaperContext"
+    />
+    <checkbox
+      id="__addonRef__-useWordService"
+      data-l10n-id="pref-service-useWordService"
+      native="true"
+      preference="__prefsPrefix__.enableDict"
+    />
+    <hbox align="center">
+      <label data-l10n-id="pref-service-wordServices"></label>
+      <!-- Replace -->
+      <box id="__addonRef__-wordServices-placeholder"></box>
+      <label data-l10n-id="pref-service-wordServicesSecret"></label>
+      <html:input
+        type="text"
+        id="__addonRef__-wordServicesSecret"
+        class="use-word-service"
+      ></html:input>
+    </hbox>
+  </groupbox>
+</vbox>

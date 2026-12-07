@@ -1,0 +1,40 @@
+{
+  "name": "subscription-translate",
+  "version": "1.0.0",
+  "description": "Configure translation services and call their APIs from Zotero.",
+  "config": {
+    "addonVersion": "1.00",
+    "addonName": "Subscription Translate",
+    "addonID": "blank-template@example.org",
+    "addonRef": "subscriptiontranslate",
+    "prefsPrefix": "extensions.zotero.SubscriptionTranslate",
+    "addonInstance": "SubscriptionTranslate"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "zotero-plugin serve",
+    "build": "tsc --noEmit && zotero-plugin build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ley664/subscription-translate.git"
+  },
+  "author": "ley664",
+  "license": "AGPL-3.0-or-later",
+  "bugs": {
+    "url": "https://github.com/ley664/subscription-translate/issues"
+  },
+  "homepage": "https://github.com/ley664/subscription-translate#readme",
+  "dependencies": {
+    "jsencrypt": "^3.5.0",
+    "zotero-plugin-toolkit": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.16.5",
+    "typescript": "^5.9.3",
+    "zotero-plugin-scaffold": "^0.8.2",
+    "zotero-types": "^4.1.0-beta.3"
+  }
+}
