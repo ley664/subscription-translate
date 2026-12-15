@@ -1,3 +1,9 @@
+pref-autoTranslate = 自动翻译
+pref-autoTranslate-enable =
+    .label = 自动补译订阅标题
+pref-autoTranslate-interval = 检查间隔（分钟）
+pref-autoTranslate-hint = 定时检查已读和未读的订阅文章。仅对缺少标题译文的文章尝试补全 DOI、按「主功能」设置抓取关键词并翻译标题。可能消耗翻译额度。
+
 pref-titleColumn = 标题译文写入
 pref-keywordColumn = 关键词写入
 pref-main = 主功能

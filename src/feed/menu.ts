@@ -1,37 +1,11 @@
 import { notify } from "../utils/notify";
-import { target, writeTitle } from "./outputColumns";
-import { completeArticleDOI } from "../metadata/articleDOI";
-import { addKeywordTags } from "./keywordTags";
+import { pending, translateArticle } from "./translateArticle";
 import { config } from "../../package.json";
-import { getPref } from "../utils/prefs";
 
 const menuLabel = "订阅翻译";
 
-const pending = new Set<number>();
-
 function selectedArticles(items?: Zotero.Item[]) {
   return items?.every(item => item.isFeedItem && item.isRegularItem()) ? items : [];
-}
-
-async function translateTitle(item: Zotero.Item) {
-  const title = String(item.getField("title") || "").trim();
-  if (!title) return false;
-  const field = target("title");
-  const task = await addon.api.translate(title, {
-    pluginID: config.addonID,
-    service: getPref("translateSource") as string,
-    itemID: item.id,
-  });
-  const translated = task.result?.replace(/\s+/g, " ").trim();
-  if (task.status !== "success" || !translated) throw new Error("翻译服务未返回译文，请检查服务设置。");
-
-  // A feed may refresh while the request is in progress.
-  const current = Zotero.Items.get(item.id);
-  if (!current?.isFeedItem || current.deleted || String(current.getField("title")).trim() !== title) {
-    throw new Error("订阅条目已更新或删除，请重新选择文章。");
-  }
-  await writeTitle(current, translated, field);
-  return true;
 }
 
 export function registerFeedMenu() {
@@ -52,28 +26,14 @@ export function registerFeedMenu() {
         const items = selectedArticles(context.items);
         if (!items.length || items.some(item => pending.has(item.id))) return;
         for (const item of items) pending.add(item.id);
-        const fetchKeywords = Boolean(getPref("fetchKeywordTags"));
         let translated = 0, found = 0, written = 0;
         try {
           for (const item of items) {
-            let doi: string | null = null;
             try {
-              doi = await completeArticleDOI(item);
-            } catch (error) {
-              Zotero.logError(error instanceof Error ? error : new Error(String(error)));
-            }
-            if (fetchKeywords && doi) {
-              try {
-                const counts = await addKeywordTags(item, doi);
-                found += counts.found;
-                written += counts.written;
-                if (counts.error) Zotero.logError(new Error(counts.error));
-              } catch (error) {
-                Zotero.logError(error instanceof Error ? error : new Error(String(error)));
-              }
-            }
-            try {
-              if (await translateTitle(item)) translated++;
+              const result = await translateArticle(item);
+              if (result.translated) translated++;
+              found += result.found;
+              written += result.written;
             } catch (error) {
               Zotero.logError(error instanceof Error ? error : new Error(String(error)));
             }

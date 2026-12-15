@@ -1,3 +1,9 @@
+pref-autoTranslate = Automatic translation
+pref-autoTranslate-enable =
+    .label = Translate missing feed titles
+pref-autoTranslate-interval = Interval (minutes)
+pref-autoTranslate-hint = Check read and unread feed articles. For titles missing a translation, look up missing DOIs, fetch keywords if enabled under Main features, and translate the title. This may use your translation quota.
+
 pref-titleColumn = Write translated title to
 pref-keywordColumn = Write keywords to
 pref-main = Main features

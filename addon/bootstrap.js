@@ -33,6 +33,8 @@ async function startup({ id, version, resourceURI, rootURI }, reason) {
    */
   const ctx = {
     rootURI,
+    setTimeout,
+    clearTimeout,
   };
   ctx._globalThis = ctx;
 
@@ -45,6 +47,7 @@ async function startup({ id, version, resourceURI, rootURI }, reason) {
 
 function shutdown({ id, version, resourceURI, rootURI }, reason) {
   if (reason === APP_SHUTDOWN) {
+    Zotero.__addonInstance__?.hooks.stopAutoTranslate();
     return;
   }
 

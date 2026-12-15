@@ -3,6 +3,13 @@
 /* eslint-disable */
 // @ts-nocheck
 export type FluentMessageId =
+  | 'auto-translate-finished'
+  | 'auto-translate-next'
+  | 'auto-translate-running'
+  | 'pref-autoTranslate'
+  | 'pref-autoTranslate-enable'
+  | 'pref-autoTranslate-hint'
+  | 'pref-autoTranslate-interval'
   | 'pref-fetchKeywordTags'
   | 'pref-keywordColumn'
   | 'pref-main'

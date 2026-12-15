@@ -1,5 +1,6 @@
 import { notify } from "../utils/notify";
 import { bindOutputColumns } from "../feed/outputColumns";
+import { bindAutoTranslate } from "../feed/autoTranslate";
 import { config, homepage } from "../../package.json";
 import { LANG_CODE } from "../translation/languages";
 import { getString } from "../utils/locale";
@@ -27,6 +28,7 @@ export function registerPrefsScripts(_window: Window) {
   // This function is called when the prefs window is opened
   addon.data.prefs.window = _window;
   bindOutputColumns(_window.document, config.addonRef);
+  bindAutoTranslate(_window.document);
   buildPrefsPane();
   updatePrefsPaneDefault();
 }

@@ -1,3 +1,9 @@
+pref-autoTranslate = Traduzione automatica
+pref-autoTranslate-enable =
+    .label = Traduci i titoli mancanti dei feed
+pref-autoTranslate-interval = Intervallo (minuti)
+pref-autoTranslate-hint = Controlla gli articoli letti e non letti dei feed. Solo per i titoli senza traduzione, cerca il DOI mancante, recupera le parole chiave se abilitato in Funzioni principali e traduce il titolo. Potrebbe consumare la quota di traduzione.
+
 pref-titleColumn = Destinazione titolo tradotto
 pref-keywordColumn = Destinazione parole chiave
 pref-main = Funzioni principali

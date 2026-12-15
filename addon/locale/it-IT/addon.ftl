@@ -1,3 +1,7 @@
+auto-translate-running = Verifica dei feed in corso. Titoli tradotti { $count }. Errori { $errors }.
+auto-translate-finished = Verifica completata alle { $time }. Titoli tradotti { $count }. Errori { $errors }.
+auto-translate-next = Prossima verifica alle { $time }.
+
 service-huoshanweb=Volcengine Web
 service-tencenttransmart=Tencent Transmart
 service-huoshan=Huoshan

@@ -19,6 +19,18 @@
     </hbox>
   </groupbox>
   <groupbox>
+    <label><html:h2 data-l10n-id="pref-autoTranslate"></html:h2></label>
+    <hbox align="center">
+      <checkbox id="__addonRef__-autoTranslate" native="true"
+        data-l10n-id="pref-autoTranslate-enable" preference="__prefsPrefix__.autoTranslate" />
+      <html:label for="__addonRef__-autoTranslateMinutes" data-l10n-id="pref-autoTranslate-interval" />
+      <html:input id="__addonRef__-autoTranslateMinutes" type="number"
+        min="1" max="10080" step="1" required="required" style="width: 7em" />
+    </hbox>
+    <html:p style="margin: 4px 6px" data-l10n-id="pref-autoTranslate-hint"></html:p>
+    <html:div id="__addonRef__-autoTranslateStatus" role="status" style="margin: 4px 6px"></html:div>
+  </groupbox>
+  <groupbox>
     <label><html:h2 data-l10n-id="pref-service"></html:h2></label>
     <hbox align="center">
       <label data-l10n-id="pref-service-sentenceServices"></label>

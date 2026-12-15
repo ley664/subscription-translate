@@ -1,6 +1,8 @@
 pref("__prefsPrefix__.feedTitleColumn", "abstractNote");
 pref("__prefsPrefix__.feedKeywordColumn", "tags");
 pref("__prefsPrefix__.fetchKeywordTags", false);
+pref("__prefsPrefix__.autoTranslate", false);
+pref("__prefsPrefix__.autoTranslateMinutes", 30);
 pref("__prefsPrefix__.enableDict", true);
 pref("__prefsPrefix__.attachPaperContext", false);
 pref("__prefsPrefix__.translateSource", "");

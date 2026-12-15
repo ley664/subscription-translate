@@ -1,9 +1,9 @@
 {
   "name": "subscription-translate",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Configure translation services and call their APIs from Zotero.",
   "config": {
-    "addonVersion": "1.00",
+    "addonVersion": "1.1.0",
     "addonName": "Subscription Translate",
     "addonID": "blank-template@example.org",
     "addonRef": "subscriptiontranslate",
@@ -13,6 +13,7 @@
   "main": "src/index.ts",
   "scripts": {
     "start": "zotero-plugin serve",
+    "test": "npm run build && node --test tests/autoTranslate.test.cjs",
     "build": "tsc --noEmit && zotero-plugin build"
   },
   "repository": {

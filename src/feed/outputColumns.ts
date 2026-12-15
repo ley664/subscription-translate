@@ -98,6 +98,45 @@ export function bindOutputColumns(doc: Document, prefix: string) {
 const legacyTitlePrefix = "【标题译文】";
 const keywordPrefix = "【订阅关键词】";
 
+function historyKey(item: Zotero.Item, field: Output) {
+  return `lastFeedTitle.${item.libraryID}.${item.key}.${field}`;
+}
+
+function matchesTitle(text: string, previous: unknown) {
+  return text.startsWith(legacyTitlePrefix) || (!!previous && text === previous);
+}
+
+// A feed refresh can replace local fields with the publisher's metadata.
+export function cachedTitle(item: Zotero.Item, field: Output, source: string) {
+  const key = historyKey(item, field);
+  if (getPref(key + ".source") !== source) return;
+  const stored = getPref(key);
+  if (typeof stored !== "string" || !stored) return;
+  if (field !== "styleTags") return stored;
+  const prefix = stylePrefix();
+  return stored.startsWith(prefix) ? stored.slice(prefix.length) : undefined;
+}
+
+// A feed's original abstract, metadata and keyword tags are not title translations.
+export function needsTitle(item: Zotero.Item, field: Output) {
+  const previous = getPref(historyKey(item, field));
+  if (field === "styleTags") {
+    const legacy = stylePrefix() + legacyTitlePrefix;
+    return !item.getTags().some(t => t.tag === previous || t.tag.startsWith(legacy));
+  }
+  const name = field === "styleRemark" ? "extra" : field;
+  if (!Zotero.ItemFields.isValidForType(Zotero.ItemFields.getID(name), item.itemTypeID)) return false;
+  const text = String(item.getField(name) || "");
+  // Older versions did not keep a history for this single-value field.
+  if (field === "shortTitle") return !text.trim();
+  if (field === "abstractNote") return !matchesTitle(text.split(/\r?\n/, 1)[0], previous);
+  const lines = text.split(/\r?\n/);
+  const values = field === "styleRemark"
+    ? (lines.find(s => s.startsWith("remark:"))?.slice(7).trim() || "").split(" ｜ ")
+    : lines;
+  return !values.some(value => matchesTitle(value, previous));
+}
+
 function stylePrefix() {
   return String(Zotero.Prefs.get("extensions.zotero.zoterostyle.textTagsColumn.prefix", true) ?? "#");
 }
@@ -111,11 +150,10 @@ function writeRemark(item: Zotero.Item, marker: string, value: string) {
   return writeLine(item, "remark:", " " + parts.join(" ｜ "));
 }
 
-export async function writeTitle(item: Zotero.Item, value: string, field: Output) {
+export async function writeTitle(item: Zotero.Item, value: string, field: Output, source: string) {
   // Remember what this plugin wrote so later translations can replace it without a visible marker.
-  const historyKey = `lastFeedTitle.${item.libraryID}.${item.key}.${field}`;
-  const previous = getPref(historyKey);
-  const matchesTitle = (text: string) => text.startsWith(legacyTitlePrefix) || text === previous;
+  const key = historyKey(item, field);
+  const previous = getPref(key);
   let changed: boolean;
   let stored = value;
   if (field === "styleTags") {
@@ -128,7 +166,7 @@ export async function writeTitle(item: Zotero.Item, value: string, field: Output
   } else if (field === "styleRemark") {
     const line = String(item.getField("extra") || "").split(/\r?\n/).find(s => s.startsWith("remark:"));
     const parts = (line?.slice(7).trim() || "").split(" ｜ ").filter(Boolean);
-    const index = parts.findIndex(matchesTitle);
+    const index = parts.findIndex(part => matchesTitle(part, previous));
     if (index >= 0) parts[index] = value;
     else if (!parts.includes(value)) parts.push(value);
     changed = writeLine(item, "remark:", " " + parts.join(" ｜ "));
@@ -136,7 +174,7 @@ export async function writeTitle(item: Zotero.Item, value: string, field: Output
     changed = setField(item, field, value);
   } else if (field === "extra") {
     const lines = String(item.getField(field) || "").split(/\r?\n/);
-    const index = lines.findIndex(matchesTitle);
+    const index = lines.findIndex(line => matchesTitle(line, previous));
     if (index >= 0) lines[index] = value;
     else if (!lines.includes(value)) {
       if (!lines[lines.length - 1]) lines.pop();
@@ -146,12 +184,13 @@ export async function writeTitle(item: Zotero.Item, value: string, field: Output
   } else {
     const before = String(item.getField("abstractNote") || "");
     const first = before.split(/\r?\n/, 1)[0];
-    const original = matchesTitle(first) || first === value
+    const original = matchesTitle(first, previous) || first === value
       ? before.slice(first.length).replace(/^\r?\n(?:\r?\n)?/, "") : before;
     changed = setField(item, "abstractNote", value + (original ? "\n\n" + original : ""));
   }
   if (changed) await item.saveTx();
-  if (field !== "shortTitle" && stored !== previous) setPref(historyKey, stored);
+  if (stored !== previous) setPref(key, stored);
+  if (getPref(key + ".source") !== source) setPref(key + ".source", source);
 }
 
 function setField(item: Zotero.Item, field: string, value: string) {

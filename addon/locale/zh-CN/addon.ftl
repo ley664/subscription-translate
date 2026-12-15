@@ -1,3 +1,7 @@
+auto-translate-running = 正在检查订阅，已补译 { $count } 篇，失败 { $errors } 项。
+auto-translate-finished = { $time } 检查完成，已补译 { $count } 篇，失败 { $errors } 项。
+auto-translate-next = 下次检查时间为 { $time }。
+
 service-huoshanweb=火山网页翻译
 service-tencenttransmart=腾讯TranSmart
 service-huoshan=火山翻译

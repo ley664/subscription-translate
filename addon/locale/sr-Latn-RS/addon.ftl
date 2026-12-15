@@ -1,3 +1,7 @@
+auto-translate-running = Provera izvora je u toku. Prevedeno { $count }. Grešaka { $errors }.
+auto-translate-finished = Provera završena u { $time }. Prevedeno { $count }. Grešaka { $errors }.
+auto-translate-next = Sledeća provera u { $time }.
+
 service-huoshanweb = Volcengine Web
 service-tencenttransmart = Tencent Transmart
 service-huoshan = Huoshan

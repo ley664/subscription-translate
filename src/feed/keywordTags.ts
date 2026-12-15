@@ -1,10 +1,11 @@
 import { target, writeKeywords } from "./outputColumns";
 
 
-export async function addKeywordTags(item: Zotero.Item, doi: string) {
+export async function addKeywordTags(item: Zotero.Item, doi: string, active: () => boolean) {
   const field = target("keywords");
   const url = item.getField("url");
   const result = await addon.api.getKeywordsByDOI(doi);
+  if (!active() || target("keywords") !== field) return { found: 0, written: 0 };
   if (result.status === "unavailable") throw new Error("关键词服务暂时不可用，请稍后重试。");
   if (!result.keywords.length) return { found: 0, written: 0 };
 

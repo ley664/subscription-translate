@@ -1,3 +1,9 @@
+pref-autoTranslate = Automatski prevod
+pref-autoTranslate-enable =
+    .label = Prevedi neprevedene naslove iz izvora
+pref-autoTranslate-interval = Razmak (minuti)
+pref-autoTranslate-hint = Proveravaju se pročitani i nepročitani članci iz izvora. Samo za članke bez prevoda naslova traži se DOI koji nedostaje, preuzimaju se ključne reči ako je to uključeno u glavnim funkcijama i prevodi se naslov. To može potrošiti kvotu za prevod.
+
 pref-titleColumn = Kolona za prevedeni naslov
 pref-keywordColumn = Kolona za ključne reči
 pref-main = Glavne funkcije

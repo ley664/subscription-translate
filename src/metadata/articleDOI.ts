@@ -48,7 +48,7 @@ async function lookupPublisherURL(url: string, title: string) {
   return matches.size === 1 ? [...matches][0] : null;
 }
 
-export async function completeArticleDOI(item: Zotero.Item): Promise<string | null> {
+export async function completeArticleDOI(item: Zotero.Item, active: () => boolean): Promise<string | null> {
   const original = String(item.getField("DOI") || "");
   if (original) return Zotero.Utilities.cleanDOI(original);
   const url = String(item.getField("url") || "");
@@ -62,8 +62,9 @@ export async function completeArticleDOI(item: Zotero.Item): Promise<string | nu
     } catch (error) {
       Zotero.debug(String(error));
     }
-    if (!doi) doi = await lookupPublisherURL(url, title);
+    if (!doi && active()) doi = await lookupPublisherURL(url, title);
   }
+  if (!active()) return null;
   const current = Zotero.Items.get(item.id);
   if (!current?.isFeedItem || current.deleted || current.getField("url") !== url || current.getField("title") !== title) return null;
   const existing = String(current.getField("DOI") || "");

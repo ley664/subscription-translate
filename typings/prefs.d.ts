@@ -10,6 +10,8 @@ declare namespace _ZoteroTypes {
       "feedTitleColumn": string;
       "feedKeywordColumn": string;
       "fetchKeywordTags": boolean;
+      "autoTranslate": boolean;
+      "autoTranslateMinutes": number;
       "enableDict": boolean;
       "attachPaperContext": boolean;
       "translateSource": string;
